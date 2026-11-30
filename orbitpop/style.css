@@ -1,0 +1,30 @@
+/* OrbitPop pages: midnight alchemist workshop, brass astrolabe gold, mystical violet & luminous teal. Sits on top of /assets/style.css. */
+:root { --bg:#0d0a1e; --card:#181232; --text:#f6f0e2; --muted:#b8b0d4; --separator:#352a5c; --accent:#1cb5b8; --accent-wash:#152c3c; --panel:#090616; --gold:#f6c744; --ruby:#d93654; }
+@media (prefers-color-scheme: light) { :root { --bg:#f4f1fa; --card:#ffffff; --text:#1c1433; --muted:#5c527a; --separator:#dad2ee; --accent:#0e8a8d; --accent-wash:#e1f5f5; --panel:#160f30; --gold:#d99f18; --ruby:#c42745; } }
+body { line-height:1.65; }
+header.site { background:#090616; border-bottom:4px solid #f6c744; }
+header.site nav a { display:inline-block; padding:8px 0; }
+header.site nav a[aria-current="page"] { box-shadow:inset 0 -3px 0 #f6c744; }
+.op-hero { background:radial-gradient(circle at 25% 20%,#2d1b59 0%,#140d2e 55%,#080514 100%); color:#f6f0e2; border-bottom:4px solid #f6c744; }
+.op-hero .inner { max-width:760px; margin:0 auto; padding:32px 16px; display:flex; gap:24px; align-items:center; }
+.op-hero img { width:128px; height:128px; border-radius:28px; border:4px solid #f6c744; box-shadow:0 0 28px rgba(246,199,68,.35); flex:none; }
+.op-hero .op-scroll { background:rgba(24,18,50,.92); border:2px solid #f6c744; border-radius:16px; padding:16px 20px; flex:1; min-width:0; box-shadow:0 8px 24px rgba(0,0,0,.45); }
+.op-hero h1 { margin:0; color:#f6c744; }
+.op-hero p { margin:4px 0 0; color:#e6e0f5; }
+.op-hero .meta { font-size:14px; color:#5ce1e6; font-weight:700; }
+.op-home .op-hero img { width:176px; height:176px; border-radius:40px; }
+h2 { color:var(--accent); scroll-margin-top:12px; }
+.op-toc { background:var(--card); border:1px solid var(--separator); border-left:5px solid #f6c744; border-radius:12px; padding:14px 18px; margin:18px 0; }
+.op-toc strong { display:block; margin-bottom:4px; }
+.op-toc ul { columns:2; margin:0; padding-left:20px; }
+.op-toc li { padding:3px 0; break-inside:avoid; }
+.op-cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:12px; margin:18px 0; padding:0; list-style:none; }
+.op-cards li { background:var(--card); border:1px solid var(--separator); border-top:4px solid #f6c744; border-radius:12px; padding:14px 16px; }
+.op-cards strong { display:block; color:var(--accent); margin-bottom:2px; }
+details { background:var(--card); border:1px solid var(--separator); border-radius:12px; margin:0 0 10px; padding:0 16px; }
+summary { cursor:pointer; font-weight:650; padding:13px 0; }
+details > p, details > ul, details > ol { margin-top:0; }
+main a, footer.site a { text-decoration:underline; }
+.op-button { display:inline-block; background:#148f92; color:#fff !important; font-weight:700; padding:12px 22px; border-radius:12px; text-decoration:none !important; box-shadow:0 4px 0 #0a5658; }
+a:focus-visible, summary:focus-visible { outline:3px solid var(--gold); outline-offset:2px; }
+@media (max-width:520px) { .op-hero .inner { flex-direction:column; text-align:center; } .op-hero .op-scroll { width:100%; } .op-toc ul { columns:1; } }

@@ -1,0 +1,30 @@
+/* BentoJam pages: warm washi paper, indigo noren curtain, vermilion hanko seal & cedar lacquer. Sits on top of /assets/style.css. */
+:root { --bg:#fbf4e4; --card:#fffdf7; --text:#231812; --muted:#6f5b4c; --separator:#e4d3b8; --accent:#c83226; --accent-wash:#fde4d8; --panel:#162238; --gold:#f5c23b; --matcha:#2e7d32; }
+@media (prefers-color-scheme: dark) { :root { --bg:#121824; --card:#1b2436; --text:#fbf4e4; --muted:#b8c0d0; --separator:#2e3a52; --accent:#ff7b6b; --accent-wash:#2d2026; --panel:#0b111d; --matcha:#6cc970; } }
+body { line-height:1.65; }
+header.site { background:var(--panel); border-bottom:4px solid var(--gold); }
+header.site nav a { display:inline-block; padding:8px 0; }
+header.site nav a[aria-current="page"] { box-shadow:inset 0 -3px 0 var(--gold); }
+.bj-hero { background:linear-gradient(135deg,#162238 0%,#223456 58%,#7c231a 100%); color:#fbf4e4; border-bottom:5px solid var(--gold); }
+.bj-hero .inner { max-width:760px; margin:0 auto; padding:32px 16px; display:flex; gap:24px; align-items:center; }
+.bj-hero img { width:128px; height:128px; border-radius:28px; border:4px solid #f5c23b; box-shadow:0 8px 20px rgba(0,0,0,.38); flex:none; }
+.bj-hero .bj-plaque { background:#fffdf7; color:#231812; border:3px solid #c83226; border-radius:14px; padding:16px 20px; flex:1; min-width:0; box-shadow:0 6px 0 rgba(18,12,8,.28); }
+.bj-hero h1 { margin:0; color:#162238; }
+.bj-hero p { margin:4px 0 0; color:#4f3c30; }
+.bj-hero .meta { font-size:14px; color:#c83226; font-weight:700; }
+.bj-home .bj-hero img { width:176px; height:176px; border-radius:40px; }
+h2 { color:var(--accent); scroll-margin-top:12px; }
+.bj-toc { background:var(--card); border:1px solid var(--separator); border-left:5px solid var(--panel); border-radius:12px; padding:14px 18px; margin:18px 0; }
+.bj-toc strong { display:block; margin-bottom:4px; }
+.bj-toc ul { columns:2; margin:0; padding-left:20px; }
+.bj-toc li { padding:3px 0; break-inside:avoid; }
+.bj-cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:12px; margin:18px 0; padding:0; list-style:none; }
+.bj-cards li { background:var(--card); border:1px solid var(--separator); border-top:4px solid var(--accent); border-radius:12px; padding:14px 16px; }
+.bj-cards strong { display:block; color:var(--matcha); margin-bottom:2px; }
+details { background:var(--card); border:1px solid var(--separator); border-radius:12px; margin:0 0 10px; padding:0 16px; }
+summary { cursor:pointer; font-weight:650; padding:13px 0; }
+details > p, details > ul, details > ol { margin-top:0; }
+main a, footer.site a { text-decoration:underline; }
+.bj-button { display:inline-block; background:#c83226; color:#fff !important; font-weight:700; padding:12px 22px; border-radius:12px; text-decoration:none !important; box-shadow:0 4px 0 #7e1c14; }
+a:focus-visible, summary:focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
+@media (max-width:520px) { .bj-hero .inner { flex-direction:column; text-align:center; } .bj-hero .bj-plaque { width:100%; } .bj-toc ul { columns:1; } }
