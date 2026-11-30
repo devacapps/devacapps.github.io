@@ -1,0 +1,30 @@
+/* Tappy Tourist pages: passport paper, sunset sky, stamp ink. Sits on top of /assets/style.css. */
+:root { --bg:#fdf3dc; --card:#fffaf0; --text:#3a2216; --muted:#7d6450; --separator:#e6d3ae; --accent:#b8331f; --accent-wash:#ffe9b8; --panel:#211a38; --gold:#ffc233; --teal:#14707a; }
+@media (prefers-color-scheme: dark) { :root { --bg:#17122a; --card:#221b3c; --text:#f7ecd6; --muted:#bcaed0; --separator:#3b3160; --accent:#ff9a7d; --accent-wash:#33264f; --panel:#100c20; --teal:#6fd3d8; } }
+body { line-height:1.6; }
+header.site { border-bottom:4px solid var(--gold); }
+header.site nav a { display:inline-block; padding:8px 0; }
+header.site nav a[aria-current="page"] { box-shadow:inset 0 -3px 0 var(--gold); }
+.tt-hero { background:linear-gradient(#eda95f,#ffd97a 62%,#8fc04a 62%,#5f9a35); color:#3a2216; }
+.tt-hero .inner { max-width:760px; margin:0 auto; padding:30px 16px; display:flex; gap:22px; align-items:center; }
+.tt-hero img { width:120px; height:120px; border-radius:27px; border:4px solid #fff7e2; box-shadow:0 6px 0 rgba(58,34,22,.3); flex:none; }
+.tt-hero .tt-ticket { background:#fff7e2; border:2px dashed #b8331f; border-radius:14px; padding:14px 18px; flex:1; min-width:0; }
+.tt-hero h1 { margin:0; color:#3a2216; }
+.tt-hero p { margin:4px 0 0; color:#5c4030; }
+.tt-hero .meta { font-size:14px; color:#7a4a2c; }
+.tt-home .tt-hero img { width:176px; height:176px; border-radius:40px; }
+h2 { color:var(--teal); scroll-margin-top:12px; }
+.tt-toc { background:var(--card); border:1px solid var(--separator); border-radius:14px; padding:14px 18px; margin:18px 0; }
+.tt-toc strong { display:block; margin-bottom:4px; }
+.tt-toc ul { columns:2; margin:0; padding-left:20px; }
+.tt-toc li { padding:3px 0; break-inside:avoid; }
+.tt-cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px; margin:18px 0; padding:0; list-style:none; }
+.tt-cards li { background:var(--card); border:1px solid var(--separator); border-top:4px solid var(--gold); border-radius:12px; padding:14px 16px; }
+.tt-cards strong { display:block; color:var(--teal); }
+details { background:var(--card); border:1px solid var(--separator); border-radius:12px; margin:0 0 10px; padding:0 16px; }
+summary { cursor:pointer; font-weight:650; padding:13px 0; }
+details > p, details > ul, details > ol { margin-top:0; }
+main a, footer.site a { text-decoration:underline; }
+.tt-button { display:inline-block; background:#b8331f; color:#fff !important; font-weight:700; padding:12px 22px; border-radius:12px; text-decoration:none !important; box-shadow:0 4px 0 #7a1f12; }
+a:focus-visible, summary:focus-visible { outline:3px solid var(--teal); outline-offset:2px; }
+@media (max-width:520px) { .tt-hero .inner { flex-direction:column; text-align:center; } .tt-hero .tt-ticket { width:100%; } .tt-toc ul { columns:1; } }
