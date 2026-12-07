@@ -1,0 +1,30 @@
+/* Luggage Lock pages: vintage suitcase teal, warm parchment luggage tag, antique brass & walnut leather. Sits on top of /assets/style.css. */
+:root { --bg:#f5ede0; --card:#fffdf7; --text:#26201a; --muted:#6b5c4d; --separator:#dfd0b8; --accent:#0f5c60; --accent-wash:#e1f1f1; --panel:#134c50; --gold:#c89446; --coral:#d0543a; }
+@media (prefers-color-scheme: dark) { :root { --bg:#11191b; --card:#1a2528; --text:#f5ede0; --muted:#b2c0c2; --separator:#2c3e42; --accent:#4ac0c4; --accent-wash:#153134; --panel:#0b2f32; --gold:#e3b366; --coral:#f0785e; } }
+body { line-height:1.65; }
+header.site { background:var(--panel); border-bottom:4px solid var(--gold); }
+header.site nav a { display:inline-block; padding:8px 0; }
+header.site nav a[aria-current="page"] { box-shadow:inset 0 -3px 0 var(--gold); }
+.ll-hero { background:linear-gradient(135deg,#0f3c40 0%,#185f64 56%,#7b4f26 100%); color:#fff8e9; border-bottom:5px solid var(--gold); }
+.ll-hero .inner { max-width:760px; margin:0 auto; padding:32px 16px; display:flex; gap:24px; align-items:center; }
+.ll-hero img { width:128px; height:128px; border-radius:28px; border:4px solid #e3b366; box-shadow:0 8px 20px rgba(0,0,0,.38); flex:none; }
+.ll-hero .ll-tag { background:#fffaf0; color:#26201a; border:3px solid #c89446; border-radius:14px; padding:16px 20px; flex:1; min-width:0; box-shadow:0 6px 0 rgba(18,12,8,.28); }
+.ll-hero h1 { margin:0; color:#134c50; }
+.ll-hero p { margin:4px 0 0; color:#524436; }
+.ll-hero .meta { font-size:14px; color:#b34730; font-weight:700; }
+.ll-home .ll-hero img { width:176px; height:176px; border-radius:40px; }
+h2 { color:var(--accent); scroll-margin-top:12px; }
+.ll-toc { background:var(--card); border:1px solid var(--separator); border-left:5px solid var(--gold); border-radius:12px; padding:14px 18px; margin:18px 0; }
+.ll-toc strong { display:block; margin-bottom:4px; }
+.ll-toc ul { columns:2; margin:0; padding-left:20px; }
+.ll-toc li { padding:3px 0; break-inside:avoid; }
+.ll-cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:12px; margin:18px 0; padding:0; list-style:none; }
+.ll-cards li { background:var(--card); border:1px solid var(--separator); border-top:4px solid var(--gold); border-radius:12px; padding:14px 16px; }
+.ll-cards strong { display:block; color:var(--accent); margin-bottom:2px; }
+details { background:var(--card); border:1px solid var(--separator); border-radius:12px; margin:0 0 10px; padding:0 16px; }
+summary { cursor:pointer; font-weight:650; padding:13px 0; }
+details > p, details > ul, details > ol { margin-top:0; }
+main a, footer.site a { text-decoration:underline; }
+.ll-button { display:inline-block; background:#0f5c60; color:#fff !important; font-weight:700; padding:12px 22px; border-radius:12px; text-decoration:none !important; box-shadow:0 4px 0 #08383b; }
+a:focus-visible, summary:focus-visible { outline:3px solid var(--gold); outline-offset:2px; }
+@media (max-width:520px) { .ll-hero .inner { flex-direction:column; text-align:center; } .ll-hero .ll-tag { width:100%; } .ll-toc ul { columns:1; } }
