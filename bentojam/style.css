@@ -1,4 +1,4 @@
-/* BentoJam pages: warm washi paper, indigo noren curtain, vermilion hanko seal & cedar lacquer. Sits on top of /assets/style.css. */
+/* Bento Jam pages: warm washi paper, indigo noren curtain, vermilion hanko seal & cedar lacquer. Sits on top of /assets/style.css. */
 :root { --bg:#fbf4e4; --card:#fffdf7; --text:#231812; --muted:#6f5b4c; --separator:#e4d3b8; --accent:#c83226; --accent-wash:#fde4d8; --panel:#162238; --gold:#f5c23b; --matcha:#2e7d32; }
 @media (prefers-color-scheme: dark) { :root { --bg:#121824; --card:#1b2436; --text:#fbf4e4; --muted:#b8c0d0; --separator:#2e3a52; --accent:#ff7b6b; --accent-wash:#2d2026; --panel:#0b111d; --matcha:#6cc970; } }
 body { line-height:1.65; }
