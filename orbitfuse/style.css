@@ -1,4 +1,4 @@
-/* OrbitPop pages: midnight alchemist workshop, brass astrolabe gold, mystical violet & luminous teal. Sits on top of /assets/style.css. */
+/* Orbit Fuse pages: midnight alchemist workshop, brass astrolabe gold, mystical violet & luminous teal. Sits on top of /assets/style.css. */
 :root { --bg:#0d0a1e; --card:#181232; --text:#f6f0e2; --muted:#b8b0d4; --separator:#352a5c; --accent:#1cb5b8; --accent-wash:#152c3c; --panel:#090616; --gold:#f6c744; --ruby:#d93654; }
 @media (prefers-color-scheme: light) { :root { --bg:#f4f1fa; --card:#ffffff; --text:#1c1433; --muted:#5c527a; --separator:#dad2ee; --accent:#0e8a8d; --accent-wash:#e1f5f5; --panel:#160f30; --gold:#d99f18; --ruby:#c42745; } }
 body { line-height:1.65; }
