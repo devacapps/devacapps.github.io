@@ -44,7 +44,7 @@ export const PROJECTS = [
       privacy: '/tappytourist/privacy/',
       terms: '/tappytourist/terms/',
       support: '/tappytourist/support/',
-      appStore: null,
+      appStore: 'https://apps.apple.com/app/id6841028549',
       googlePlay: null,
     },
   },
