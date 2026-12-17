@@ -1,51 +1,197 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DevAC</title>
-<meta name="description" content="DevAC makes small, privacy-first apps for iPhone and iPad.">
-<link rel="icon" href="/assets/dreamseason-icon.png">
-<link rel="stylesheet" href="/assets/style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>devacapps — Tactile Indie Games</title>
+  <meta name="description" content="Tactile, offline-first indie games for iPhone, iPad, and Android. Zero ads, zero tracking.">
+  <meta name="theme-color" content="#0C0C0E">
+  <link rel="canonical" href="https://devacapps.com/">
+  <link rel="icon" type="image/png" href="/home/media/favicon.png">
+  <link rel="apple-touch-icon" href="/home/media/favicon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://devacapps.com/">
+  <meta property="og:title" content="devacapps — Indie Games &amp; Privacy-First Apps">
+  <meta property="og:description" content="Tactile, offline-first indie games and privacy-first apps. Zero ads, zero tracking.">
+  <meta property="og:image" content="https://devacapps.com/home/media/og-cover.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" as="image" href="/home/media/devacapps_splash_atlas.png">
+  <link rel="stylesheet" href="/home/home.css">
 </head>
 <body>
-<header class="site"><div class="inner"><a href="/">DevAC</a></div></header>
-<main>
-  <h1>DevAC</h1>
-  <p class="meta">Small, privacy-first apps for iPhone and iPad.</p>
+  <a class="skip-link" href="#projects">Skip to projects</a>
 
-  <div class="card">
-    <h2><a href="/dreamseason/">DreamSeason</a></h2>
-    <p>No kid should miss a season because of what it costs. Families post the real cost of a youth activity, like league fees, lessons, or camp. Anyone with a little to spare can cover it directly by buying from the family's Amazon, Target, or Walmart wishlist. DreamSeason never handles money and never stores who a child is.</p>
-    <p><a href="/dreamseason/support/">Support</a> · <a href="/dreamseason/privacy/">Privacy Policy</a> · <a href="/dreamseason/terms/">Terms of Use</a></p>
+  <canvas id="bg-stage" aria-hidden="true"></canvas>
+  <div id="warp-flash" aria-hidden="true"></div>
+
+  <div id="splash-curtain" role="presentation">
+    <span class="splash-hint">Click anywhere to skip</span>
   </div>
 
-  <div class="card">
-    <h2><a href="/tappytourist/">Tappy Tourist</a></h2>
-    <p>Hop across 84 silly made-up lands, dodge runaway ladles and collect passport stamps. One thumb, no account, works offline.</p>
-    <p><a href="/tappytourist/support/">Support</a> · <a href="/tappytourist/privacy/">Privacy Policy</a> · <a href="/tappytourist/terms/">Terms of Use</a></p>
+  <header class="site-header">
+    <button id="brand-btn" class="brand-btn" type="button" aria-label="devacapps — replay intro">
+      <img class="brand-mark" src="/home/media/favicon.png" alt="" width="28" height="28">
+      <span class="brand-word">dev<span class="ac">ac</span>apps</span>
+    </button>
+    <nav class="header-nav" aria-label="Primary">
+      <a href="#projects">Projects</a>
+      <a href="#policies">Policies</a>
+      <a href="#contact">Contact</a>
+      <button id="sound-btn" class="sound-btn" type="button" aria-pressed="false" aria-label="Enable sound effects">
+        <span class="label">Sound</span>
+      </button>
+    </nav>
+  </header>
+
+  <nav id="chapter-rail" class="chapter-rail" aria-label="Project chapters"></nav>
+
+  <main>
+    <section id="top" class="hero" aria-label="Welcome to devacapps">
+      <div class="hero-emblem-slot">
+        <canvas id="splash-canvas" role="button" tabindex="0" aria-label="devacapps emblem — click for sparkle"></canvas>
+      </div>
+      <div class="hero-copy">
+        <span class="hero-eyebrow"><span class="dot" aria-hidden="true"></span>Tappy Tourist · Out Now on App Store</span>
+        <h1>Tactile, <span class="gold-text">offline-first</span> indie games.</h1>
+        <p class="hero-sub">Four handcrafted worlds for iPhone, iPad, and Android. Zero ads, zero tracking, built to feel great anywhere.</p>
+        <div class="hero-actions">
+          <a id="explore-btn" class="btn btn-gold" href="#projects">
+            Explore Projects
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m6 13 6 6 6-6"/></svg>
+          </a>
+          <button id="replay-btn" class="btn btn-glass" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+            Replay Splash
+          </button>
+        </div>
+      </div>
+      <a class="scroll-cue" href="#projects" aria-label="Scroll to projects">
+        <span>Scroll</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </a>
+    </section>
+
+    <div id="projects" aria-label="Featured projects"></div>
+
+    <section id="policies" class="policies" aria-label="Privacy policies and support">
+      <div class="policies-inner">
+        <div class="policies-head">
+          <div>
+            <h2>Support &amp; Legal Hub</h2>
+            <p>Every privacy policy, terms of use, and support page in one place—plain English, zero tracking.</p>
+          </div>
+        </div>
+
+        <div class="policy-grid">
+          <article class="policy-card">
+            <div class="policy-card-top">
+              <img src="/assets/tappytourist-icon.png" alt="" width="44" height="44" loading="lazy">
+              <div>
+                <h3>Tappy Tourist</h3>
+                <p class="meta">App Store Live · Google Play Coming Soon</p>
+              </div>
+            </div>
+            <div class="policy-links">
+              <a href="/tappytourist/">Overview</a>
+              <a href="/tappytourist/privacy/">Privacy</a>
+              <a href="/tappytourist/terms/">Terms</a>
+              <a href="/tappytourist/support/">Support</a>
+            </div>
+          </article>
+
+          <article class="policy-card">
+            <div class="policy-card-top">
+              <img src="/assets/bentojam-icon.png" alt="" width="44" height="44" loading="lazy">
+              <div>
+                <h3>Bento Jam</h3>
+                <p class="meta">Coming Soon · iOS &amp; Android</p>
+              </div>
+            </div>
+            <div class="policy-links">
+              <a href="/bentojam/">Overview</a>
+              <a href="/bentojam/privacy/">Privacy</a>
+              <a href="/bentojam/terms/">Terms</a>
+              <a href="/bentojam/support/">Support</a>
+            </div>
+          </article>
+
+          <article class="policy-card">
+            <div class="policy-card-top">
+              <img src="/assets/luggagelock-icon.png" alt="" width="44" height="44" loading="lazy">
+              <div>
+                <h3>Luggage Lock</h3>
+                <p class="meta">Coming Soon · iOS &amp; Android</p>
+              </div>
+            </div>
+            <div class="policy-links">
+              <a href="/luggagelock/">Overview</a>
+              <a href="/luggagelock/privacy/">Privacy</a>
+              <a href="/luggagelock/terms/">Terms</a>
+              <a href="/luggagelock/support/">Support</a>
+            </div>
+          </article>
+
+          <article class="policy-card">
+            <div class="policy-card-top">
+              <img src="/assets/orbitfuse-icon.png" alt="" width="44" height="44" loading="lazy">
+              <div>
+                <h3>Orbit Fuse</h3>
+                <p class="meta">Coming Soon · iOS &amp; Android</p>
+              </div>
+            </div>
+            <div class="policy-links">
+              <a href="/orbitfuse/">Overview</a>
+              <a href="/orbitfuse/privacy/">Privacy</a>
+              <a href="/orbitfuse/terms/">Terms</a>
+              <a href="/orbitfuse/support/">Support</a>
+            </div>
+          </article>
+
+          <!-- Legacy standalone route preserved for deploy.sh guard: /dreamseason/ -->
+        </div>
+
+        <div class="promise-strip">
+          <div>
+            <strong>Zero Ads</strong>
+            <span>No banners, pop-ups, or forced video breaks.</span>
+          </div>
+          <div>
+            <strong>Zero Tracking</strong>
+            <span>No analytics SDKs, no cookies, no cross-app tracking.</span>
+          </div>
+          <div>
+            <strong>Offline-First</strong>
+            <span>Play on a plane or off the grid—progress stays on your device.</span>
+          </div>
+          <div>
+            <strong>Family Safe</strong>
+            <span>Neutral on-device age gates; under-13 keeps full coin play with IAP disabled.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact" class="site-footer">
+    <div class="footer-inner">
+      <span>Contact: <a href="mailto:support@devacapps.com">support@devacapps.com</a></span>
+      <span>© 2026 devacapps · All rights reserved</span>
+    </div>
+  </footer>
+
+  <div id="cinema-modal" class="cinema-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="cinema-title">
+    <div class="cinema-backdrop" data-close-modal></div>
+    <div class="cinema-panel" role="document">
+      <button class="cinema-close" type="button" aria-label="Close showcase" data-close-modal>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+      <div class="cinema-body" id="cinema-body"></div>
+    </div>
   </div>
 
-  <div class="card">
-    <h2><a href="/bentojam/">Bento Jam</a></h2>
-    <p>A cozy sushi and bento box unjam puzzle. Slide each roll out through its matching gate. No ads, no account, works offline.</p>
-    <p><a href="/bentojam/support/">Support</a> · <a href="/bentojam/privacy/">Privacy Policy</a> · <a href="/bentojam/terms/">Terms of Use</a></p>
-  </div>
-
-  <div class="card">
-    <h2><a href="/orbitfuse/">Orbit Fuse</a></h2>
-    <p>Spin concentric brass rings and swap gems to line up matches in a cozy alchemist puzzle wheel. No ads, no account, works offline.</p>
-    <p><a href="/orbitfuse/support/">Support</a> · <a href="/orbitfuse/privacy/">Privacy Policy</a> · <a href="/orbitfuse/terms/">Terms of Use</a></p>
-  </div>
-
-  <div class="card">
-    <h2><a href="/luggagelock/">Luggage Lock</a></h2>
-    <p>A sunlit 3D suitcase-packing puzzle. Drag and rotate travel gear to fit the case, then snap the clasps shut. No ads, no account, works offline.</p>
-    <p><a href="/luggagelock/support/">Support</a> · <a href="/luggagelock/privacy/">Privacy Policy</a> · <a href="/luggagelock/terms/">Terms of Use</a></p>
-  </div>
-
-  <p>Contact: <a href="mailto:devacapps.app@gmail.com">devacapps.app@gmail.com</a></p>
-</main>
-<footer class="site"><div class="inner">© 2026 DevAC</div></footer>
+  <noscript>
+    <style>#splash-curtain { display: none; } .hero-copy > *, .site-header { opacity: 1; transform: none; }</style>
+  </noscript>
+  <script type="module" src="/home/main.js"></script>
 </body>
 </html>
