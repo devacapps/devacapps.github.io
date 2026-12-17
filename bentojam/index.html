@@ -1,32 +1,344 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bento Jam</title>
-<meta name="description" content="A cozy 3D Japanese sushi & bento box unjam puzzle. Endless courses, no ads, no account, plays offline.">
-<meta name="theme-color" content="#162238">
-<link rel="icon" href="/assets/bentojam-icon.png">
-<link rel="apple-touch-icon" href="/assets/bentojam-icon.png">
-<link rel="stylesheet" href="/assets/style.css">
-<link rel="stylesheet" href="/bentojam/style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Bento Jam — devacapps</title>
+  <meta name="description" content="A cozy 3D Japanese sushi & bento box unjam puzzle. Endless courses, no ads, no account, plays offline.">
+  <meta name="theme-color" content="#0C0C0E">
+  <link rel="icon" type="image/png" href="/assets/bentojam-icon.png">
+  <link rel="apple-touch-icon" href="/assets/bentojam-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Bento Jam — devacapps">
+  <meta property="og:description" content="Slide fresh maki rolls out of a packed wooden bento box across lacquered cedar boards and rotating pivot tiles. Zero ads, offline-first.">
+  <meta property="og:image" content="https://devacapps.com/home/media/og-cover.jpg?v=2">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/home/home.css">
+  <link rel="stylesheet" href="/home/game.css">
 </head>
-<body class="bj-home">
-<header class="site"><div class="inner"><a class="brand" href="/bentojam/"><img src="/assets/bentojam-icon.png" alt="" width="32" height="32">Bento Jam</a><nav><a href="/bentojam/support/">Support</a><a href="/bentojam/privacy/">Privacy</a><a href="/bentojam/terms/">Terms</a></nav></div></header>
-<div class="bj-hero"><div class="inner"><img src="/assets/bentojam-icon.png" alt="Bento Jam app icon: a glossy maki sushi roll nestled in a lacquered bento corner" width="176" height="176"><div class="bj-plaque"><h1>Bento Jam</h1><p class="meta">For iPhone, iPad and Android</p><p>Slide fresh maki rolls out of a packed wooden bento box.</p></div></div></div>
-<main>
-  <p class="summary">Order up! Unjam wooden bento boxes by sliding dumpling steamers, rotating wooden pivot arms, beating the freezing bamboo timer, and serving every sushi roll through its matching color &amp; symbol gate.</p>
-  <ul class="bj-cards">
-    <li><strong>Color &amp; symbol matching</strong>Every maki roll and exit gate pairs both color and a crisp center symbol for instant clarity.</li>
-    <li><strong>Tactile kitchen puzzles</strong>Slide bamboo steamers, tap 90° pivot tiles, shift directional rails, and plan around locking bamboo.</li>
-    <li><strong>Endless omakase courses</strong>Handcrafted starter courses plus an endless verified puzzle progression with Boss courses every 5 levels.</li>
-    <li><strong>Plays offline</strong>No account and no ads. Only buying optional shop items needs a connection.</li>
-    <li><strong>For all ages</strong>Cozy kitchen puzzles for everyone. Under-13 players play everything with earned coins.</li>
-    <li><strong>Odds up front</strong>Omakase Gacha and any bundle with randomized rewards show exact drop odds before you spin or buy.</li>
-  </ul>
-  <p><a class="bj-button" href="/bentojam/support/">Help and support</a></p>
-  <p><a href="/bentojam/privacy/">Privacy Policy</a> · <a href="/bentojam/terms/">Terms of Use</a></p>
-</main>
-<footer class="site"><div class="inner"><span>© 2026 DevAC</span><a href="/bentojam/support/">Support</a><a href="/bentojam/privacy/">Privacy Policy</a><a href="/bentojam/terms/">Terms of Use</a></div></footer>
+<body class="game-page" data-game="bentojam" style="--ch-bg:#23140F; --ch-accent:#F29C48; --ch-accent2:#FFF2D9;">
+  <a class="skip-link" href="#features">Skip to features</a>
+
+  <canvas id="bg-stage" aria-hidden="true"></canvas>
+  <div id="warp-flash" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="header-brand-group">
+      <a class="brand-btn" href="/" aria-label="Back to devacapps home">
+        <img class="brand-mark" src="/home/media/favicon.png" alt="" width="28" height="28">
+        <span class="brand-word">dev<span class="ac">ac</span>apps</span>
+      </a>
+      <span class="header-crumb-sep" aria-hidden="true">/</span>
+      <span class="header-game-pill">
+        <img src="/assets/bentojam-icon.png" alt="" width="24" height="24">
+        <span>Bento Jam</span>
+      </span>
+    </div>
+    <nav class="header-nav" aria-label="Primary">
+      <a href="#features">Features</a>
+      <a href="#gallery">Snapshots</a>
+      <a href="#support">Support</a>
+      <button id="sound-btn" class="sound-btn" type="button" aria-pressed="false" aria-label="Enable sound effects">
+        <span class="label">Sound</span>
+      </button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="game-hero" aria-label="Bento Jam overview">
+      <div class="chapter-bg">
+        <img src="/home/media/bentojam-bg.jpg" alt="Bento Jam lacquered wooden sushi box artwork" loading="eager">
+      </div>
+      <div class="chapter-scrim" aria-hidden="true"></div>
+
+      <div class="chapter-inner">
+        <div class="chapter-info">
+          <a class="back-link" href="/#bentojam">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg>
+            <span>All devacapps Games</span>
+          </a>
+
+          <div class="chapter-kicker">
+            <span class="chapter-index">02</span>
+            <span>3D Spatial Puzzle · Upscale Realistic</span>
+          </div>
+
+          <div class="chapter-title-row">
+            <img class="chapter-icon" src="/assets/bentojam-icon.png" alt="Bento Jam app icon: a glossy maki sushi roll nestled in a lacquered bento corner" width="72" height="72">
+            <h1>Bento Jam</h1>
+          </div>
+
+          <p class="chapter-tagline">Slide fresh maki rolls out of a packed wooden bento box.</p>
+          <p class="chapter-blurb">Order up! Unjam wooden bento boxes by sliding dumpling steamers, rotating wooden pivot arms, beating the freezing bamboo timer, and serving every sushi roll through its matching color &amp; symbol gate.</p>
+
+          <div class="badge-row">
+            <span class="pill is-soon">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.63c-.02-2.06 1.68-3.05 1.76-3.1-.96-1.4-2.45-1.59-2.98-1.61-1.26-.13-2.48.75-3.12.75-.65 0-1.64-.73-2.7-.71-1.38.02-2.66.81-3.37 2.04-1.45 2.51-.37 6.22 1.03 8.25.69 1 1.51 2.11 2.59 2.07 1.04-.04 1.44-.67 2.7-.67 1.25 0 1.61.67 2.71.65 1.12-.02 1.83-1.01 2.51-2.02.8-1.16 1.12-2.29 1.14-2.35-.03-.01-2.25-.86-2.27-3.3zm-2.06-6.06c.57-.69.95-1.65.85-2.6-.82.03-1.82.55-2.41 1.24-.52.6-.98 1.58-.86 2.51.92.07 1.85-.46 2.42-1.15z"/></svg>
+              App Store · Coming Soon
+            </span>
+            <span class="pill is-soon">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.5 3.6c-.3.3-.5.8-.5 1.4v14c0 .6.2 1.1.5 1.4l.1.1 7.9-7.9v-.2L4.6 3.5l-.1.1zm10.6 10.6-2.6-2.6v-.2l2.6-2.6.1.1 3.1 1.8c.9.5.9 1.3 0 1.8l-3.1 1.8-.1-.1zM12.5 12l-7.2 7.2c.4.3 1 .3 1.7-.1l8.6-4.9L12.5 12zm0 0 3.1-3.1L7 4c-.7-.4-1.3-.4-1.7-.1L12.5 12z"/></svg>
+              Google Play · Coming Soon
+            </span>
+            <span class="pill">No Ads</span>
+            <span class="pill">Offline</span>
+            <span class="pill">4+</span>
+          </div>
+
+          <div class="chapter-actions">
+            <button class="btn btn-accent" type="button" data-open-cinema>
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+              Watch Hype Reel (0:15)
+            </button>
+            <a class="btn btn-glass" href="/bentojam/support/">
+              Help &amp; Support
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+            </a>
+          </div>
+
+          <nav class="legal-inline" aria-label="Bento Jam legal links">
+            <a href="/bentojam/support/">Support &amp; FAQ</a>
+            <a href="/bentojam/privacy/">Privacy Policy</a>
+            <a href="/bentojam/terms/">Terms of Use</a>
+          </nav>
+        </div>
+
+        <div class="chapter-visual">
+          <div class="shot-stage is-video" data-tilt data-slug="bentojam">
+            <div class="shot-glow"></div>
+            <button class="shot-card is-back" type="button" aria-label="Show Bento Jam screenshot" data-next>
+              <img src="/home/media/bentojam-1.jpg" alt="Bento Jam — Boss Omakase" loading="lazy">
+            </button>
+            <div class="shot-card is-front" data-front>
+              <video
+                data-front-video
+                src="/home/media/bentojam-promo.mp4"
+                poster="/home/media/bentojam-1.jpg"
+                muted
+                loop
+                playsinline
+                preload="metadata"
+              ></video>
+              <img data-front-img src="/home/media/bentojam-1.jpg" alt="Bento Jam — Boss Omakase" loading="eager">
+              <span class="reel-badge"><span class="rec-dot"></span>Hype Reel · 0:15</span>
+              <div class="reel-controls">
+                <button class="reel-icon-btn" type="button" data-toggle-play aria-label="Pause preview video">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+                </button>
+                <button class="reel-icon-btn" type="button" data-open-cinema aria-label="Open Bento Jam video with sound">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/></svg>
+                </button>
+              </div>
+              <div class="shot-sheen"></div>
+            </div>
+          </div>
+
+          <div class="shot-thumbs" role="tablist" aria-label="Bento Jam media">
+            <button class="thumb-btn is-reel-tab is-active" type="button" role="tab" aria-selected="true" data-media-idx="video">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+              <span>Reel</span>
+            </button>
+            <button class="thumb-btn" type="button" role="tab" aria-selected="false" data-media-idx="0">
+              <img src="/home/media/bentojam-1.jpg" alt="" loading="lazy">
+              <span>Boss Omakase</span>
+            </button>
+            <button class="thumb-btn" type="button" role="tab" aria-selected="false" data-media-idx="1">
+              <img src="/home/media/bentojam-2.jpg" alt="" loading="lazy">
+              <span>Pivot Twists</span>
+            </button>
+            <button class="thumb-btn" type="button" role="tab" aria-selected="false" data-media-idx="2">
+              <img src="/home/media/bentojam-3.jpg" alt="" loading="lazy">
+              <span>3D Atelier</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="game-section is-tinted" data-reveal aria-label="Game features">
+      <div class="game-section-inner">
+        <div class="section-head">
+          <div>
+            <span class="section-eyebrow">Inside the Kitchen</span>
+            <h2>Tactile cedar boards &amp; crisp bamboo clacks.</h2>
+            <p>Every bento box is solver-verified for fair, clever unjamming—with clear color and symbol pairing, Relaxed or Timed play, and zero ads.</p>
+          </div>
+        </div>
+
+        <ul class="feature-grid">
+          <li class="feature-card" style="--d:0s">
+            <span class="feature-num">01</span>
+            <strong>Color &amp; symbol matching</strong>
+            <span>Every maki roll and exit gate pairs both color and a crisp center symbol for instant clarity.</span>
+          </li>
+          <li class="feature-card" style="--d:0.06s">
+            <span class="feature-num">02</span>
+            <strong>Tactile kitchen puzzles</strong>
+            <span>Slide bamboo steamers, tap 90° pivot tiles, shift directional rails, and plan around locking bamboo.</span>
+          </li>
+          <li class="feature-card" style="--d:0.12s">
+            <span class="feature-num">03</span>
+            <strong>Endless omakase courses</strong>
+            <span>Handcrafted starter courses plus an endless verified puzzle progression with Boss courses every 5 levels.</span>
+          </li>
+          <li class="feature-card" style="--d:0.18s">
+            <span class="feature-num">04</span>
+            <strong>Plays offline</strong>
+            <span>No account and no ads. Only buying optional shop items needs a connection.</span>
+          </li>
+          <li class="feature-card" style="--d:0.24s">
+            <span class="feature-num">05</span>
+            <strong>For all ages</strong>
+            <span>Cozy kitchen puzzles for everyone. Under-13 players play everything with earned coins.</span>
+          </li>
+          <li class="feature-card" style="--d:0.3s">
+            <span class="feature-num">06</span>
+            <strong>Odds up front</strong>
+            <span>Omakase Gacha and any bundle with randomized rewards show exact drop odds before you spin or buy.</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="gallery" class="game-section" data-reveal aria-label="Gameplay snapshots">
+      <div class="game-section-inner">
+        <div class="section-head">
+          <div>
+            <span class="section-eyebrow">Snapshots</span>
+            <h2>Fresh from the lacquer counter.</h2>
+            <p>Click any snapshot to inspect it full-screen or watch the Hype Reel with sound.</p>
+          </div>
+          <button class="btn btn-glass" type="button" data-open-cinema>
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+            Watch Hype Reel
+          </button>
+        </div>
+
+        <div class="gallery-grid">
+          <button class="gallery-card" type="button" data-open-shot="0" style="--d:0s">
+            <div class="gallery-thumb">
+              <img src="/home/media/bentojam-1.jpg" alt="Bento Jam — Boss Omakase" loading="lazy">
+            </div>
+            <div class="gallery-caption">
+              <span>Boss Omakase</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/></svg>
+            </div>
+          </button>
+          <button class="gallery-card" type="button" data-open-shot="1" style="--d:0.08s">
+            <div class="gallery-thumb">
+              <img src="/home/media/bentojam-2.jpg" alt="Bento Jam — Pivot Twists" loading="lazy">
+            </div>
+            <div class="gallery-caption">
+              <span>Pivot Twists</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/></svg>
+            </div>
+          </button>
+          <button class="gallery-card" type="button" data-open-shot="2" style="--d:0.16s">
+            <div class="gallery-thumb">
+              <img src="/home/media/bentojam-3.jpg" alt="Bento Jam — 3D Atelier" loading="lazy">
+            </div>
+            <div class="gallery-caption">
+              <span>3D Atelier</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/></svg>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section id="support" class="game-section is-tinted" aria-label="Support, legal, and more games">
+      <div class="game-section-inner">
+        <div class="section-head">
+          <div>
+            <span class="section-eyebrow">Support &amp; Legal</span>
+            <h2>Plain English, zero tracking.</h2>
+          </div>
+        </div>
+
+        <div class="support-grid">
+          <a class="support-card" href="/bentojam/support/">
+            <div>
+              <h3>Help &amp; Support</h3>
+              <p>Playing tips, pivot tiles, energy, coins, purchases, and troubleshooting.</p>
+            </div>
+            <span class="support-card-cta">
+              Open Support
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+            </span>
+          </a>
+          <a class="support-card" href="/bentojam/privacy/">
+            <div>
+              <h3>Privacy Policy</h3>
+              <p>What stays on your device, how iCloud sync works, and our under-13 safeguards.</p>
+            </div>
+            <span class="support-card-cta">
+              Read Privacy Policy
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+            </span>
+          </a>
+          <a class="support-card" href="/bentojam/terms/">
+            <div>
+              <h3>Terms of Use</h3>
+              <p>Straightforward terms for Bento Jam, optional shop items, and updates.</p>
+            </div>
+            <span class="support-card-cta">
+              Read Terms
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+            </span>
+          </a>
+        </div>
+
+        <div class="promise-strip">
+          <div>
+            <strong>Zero Ads</strong>
+            <span>No banners, pop-ups, or forced video breaks.</span>
+          </div>
+          <div>
+            <strong>Zero Tracking</strong>
+            <span>No analytics SDKs, no cookies, no cross-app tracking.</span>
+          </div>
+          <div>
+            <strong>Offline-First</strong>
+            <span>Play on a plane or off the grid—progress stays on your device.</span>
+          </div>
+          <div>
+            <strong>Family Safe</strong>
+            <span>Neutral on-device age gates; under-13 keeps full coin play with IAP disabled.</span>
+          </div>
+        </div>
+
+        <div class="section-head" style="margin-top:16px;">
+          <div>
+            <span class="section-eyebrow">More from devacapps</span>
+            <h2>Explore the other worlds.</h2>
+          </div>
+          <a class="btn btn-glass" href="/">Back to Studio Home</a>
+        </div>
+        <div id="more-games" class="more-games-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>Contact: <a href="mailto:support@devacapps.com">support@devacapps.com</a></span>
+      <span>© 2026 devacapps · <a href="/bentojam/support/">Support</a> · <a href="/bentojam/privacy/">Privacy</a> · <a href="/bentojam/terms/">Terms</a></span>
+    </div>
+  </footer>
+
+  <div id="cinema-modal" class="cinema-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="cinema-title">
+    <div class="cinema-backdrop" data-close-modal></div>
+    <div class="cinema-panel" role="document">
+      <button class="cinema-close" type="button" aria-label="Close showcase" data-close-modal>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+      <div class="cinema-body" id="cinema-body"></div>
+    </div>
+  </div>
+
+  <noscript>
+    <style>.game-hero .chapter-info > *, .shot-stage, .feature-card, .gallery-card { opacity: 1 !important; transform: none !important; }</style>
+  </noscript>
+  <script type="module" src="/home/game.js"></script>
 </body>
 </html>
