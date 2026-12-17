@@ -65,12 +65,20 @@ function cinematicScrollTo(targetEl, { originX, originY, launch = false } = {}) 
 function buildStatusPills(p) {
   const pills = [];
   if (p.status.apple === 'live') {
-    pills.push(`<span class="pill is-live"><span class="live-dot"></span>${ICON_APPLE}${p.status.appleLabel}</span>`);
+    if (p.links.appStore) {
+      pills.push(`<a class="pill is-live is-link" href="${p.links.appStore}" target="_blank" rel="noopener"><span class="live-dot"></span>${ICON_APPLE}<span>${p.status.appleLabel}</span>${ICON_ARROW}</a>`);
+    } else {
+      pills.push(`<span class="pill is-live"><span class="live-dot"></span>${ICON_APPLE}${p.status.appleLabel}</span>`);
+    }
   } else if (p.status.apple === 'soon') {
     pills.push(`<span class="pill is-soon">${ICON_APPLE}${p.status.appleLabel}</span>`);
   }
   if (p.status.google === 'live') {
-    pills.push(`<span class="pill is-live"><span class="live-dot"></span>${ICON_GPLAY}${p.status.googleLabel}</span>`);
+    if (p.links.googlePlay) {
+      pills.push(`<a class="pill is-live is-link" href="${p.links.googlePlay}" target="_blank" rel="noopener"><span class="live-dot"></span>${ICON_GPLAY}<span>${p.status.googleLabel}</span>${ICON_ARROW}</a>`);
+    } else {
+      pills.push(`<span class="pill is-live"><span class="live-dot"></span>${ICON_GPLAY}${p.status.googleLabel}</span>`);
+    }
   } else if (p.status.google === 'soon') {
     pills.push(`<span class="pill is-soon">${ICON_GPLAY}${p.status.googleLabel}</span>`);
   }
