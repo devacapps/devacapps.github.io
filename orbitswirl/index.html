@@ -1,34 +1,353 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Orbit Swirl</title>
-<meta name="description" content="A cozy alchemist workshop rotating concentric ring Match-3 puzzle. Endless constellations, no ads, no account, plays offline.">
-<meta name="theme-color" content="#0d0a1e">
-<link rel="canonical" href="https://devacapps.com/orbitswirl/">
-<link rel="icon" href="/assets/orbitfuse-icon.png">
-<link rel="apple-touch-icon" href="/assets/orbitfuse-icon.png">
-<link rel="stylesheet" href="/assets/style.css">
-<link rel="stylesheet" href="/orbitswirl/style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Orbit Swirl — devacapps</title>
+  <meta name="description" content="A cozy alchemist workshop rotating concentric ring Match-3 puzzle. Endless constellations, no ads, no account, plays offline.">
+  <meta name="theme-color" content="#0C0C0E">
+  <link rel="canonical" href="https://devacapps.com/orbitswirl/">
+  <link rel="icon" type="image/png" href="/assets/orbitfuse-icon.png">
+  <link rel="apple-touch-icon" href="/assets/orbitfuse-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://devacapps.com/orbitswirl/">
+  <meta property="og:title" content="Orbit Swirl — devacapps">
+  <meta property="og:description" content="Spin brass astrolabe rings, chain inward gravity combos, and forge Golden Fuse Bombs inside a cozy stained-glass observatory. Zero ads, offline-first.">
+  <meta property="og:image" content="https://devacapps.com/home/media/og-cover.jpg?v=2">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/home/home.css?v=20261222b">
+  <link rel="stylesheet" href="/home/game.css?v=20261222b">
 </head>
-<body class="op-home">
-<header class="site"><div class="inner"><a class="brand" href="/orbitswirl/"><img src="/assets/orbitfuse-icon.png" alt="" width="32" height="32">Orbit Swirl</a><nav><a href="/orbitswirl/support/">Support</a><a href="/orbitswirl/privacy/">Privacy</a><a href="/orbitswirl/terms/">Terms</a></nav></div></header>
-<div class="op-hero"><div class="inner"><img src="/assets/orbitfuse-icon.png" alt="Orbit Swirl app icon: brass astrolabe rings with a glowing core and faceted jewel" width="176" height="176"><div class="op-scroll"><h1>Orbit Swirl</h1><p class="meta">For iPhone, iPad and Android</p><p>Spin brass astrolabe rings, chain inward gravity combos, and master the alchemist's wheel.</p></div></div></div>
-<main>
-  <p class="summary">Step into the midnight alchemist's workshop! Spin three concentric brass rings or swap gems across rings to align 3 or more, trigger inward radial gravity cascades, forge Golden Fuse Bombs, and fire Radial Center Beams.</p>
-  <ul class="op-cards">
-    <li><strong>Spin &amp; swap rings</strong>Drag clockwise or counter-clockwise along any ring, or swipe inward/outward to swap gems across spokes.</li>
-    <li><strong>Inward radial gravity</strong>Cleared gems pull outer gems inward toward the glowing core for satisfying orbital chain combos.</li>
-    <li><strong>4-Match Bombs &amp; 5-Match Beams</strong>Match 4 in a ring to forge a 3x3 Golden Bomb, or 5 to fire a Radial Center Beam straight across the wheel.</li>
-    <li><strong>Endless constellations</strong>12 handcrafted levels plus an endless constellation path with sealed-ring Boss stages every 5 levels.</li>
-    <li><strong>Plays offline</strong>No account and no ads. Only buying optional shop items needs a connection.</li>
-    <li><strong>For all ages</strong>Relaxing, tactile puzzle alchemy for everyone. Under-13 players play everything with earned coins.</li>
-    <li><strong>Odds up front</strong>The Cauldron and any bundle with randomized rewards show exact drop odds before you spin or buy.</li>
-  </ul>
-  <p><a class="op-button" href="/orbitswirl/support/">Help and support</a></p>
-  <p><a href="/orbitswirl/privacy/">Privacy Policy</a> · <a href="/orbitswirl/terms/">Terms of Use</a></p>
-</main>
-<footer class="site"><div class="inner"><span>© 2026 DevAC</span><a href="/orbitswirl/support/">Support</a><a href="/orbitswirl/privacy/">Privacy Policy</a><a href="/orbitswirl/terms/">Terms of Use</a></div></footer>
+<body class="game-page" data-game="orbitfuse" style="--ch-bg:#17112B; --ch-accent:#F0C35E; --ch-accent2:#9B6BFF;">
+  <a class="skip-link" href="#features">Skip to features</a>
+
+  <canvas id="bg-stage" aria-hidden="true"></canvas>
+  <div id="warp-flash" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="header-brand-group">
+      <a class="brand-btn" href="/" aria-label="Back to devacapps home">
+        <img class="brand-mark" src="/home/media/favicon.png" alt="" width="28" height="28">
+        <span class="brand-word">dev<span class="ac">ac</span>apps</span>
+      </a>
+      <span class="header-crumb-sep" aria-hidden="true">/</span>
+      <span class="header-game-pill">
+        <img src="/assets/orbitfuse-icon.png" alt="" width="24" height="24">
+        <span>Orbit Swirl</span>
+      </span>
+    </div>
+    <nav class="header-nav" aria-label="Primary">
+      <a href="#features">Features</a>
+      <a href="#gallery">Snapshots</a>
+      <a href="#support">Support</a>
+      <button id="sound-btn" class="sound-btn" type="button" aria-pressed="false" aria-label="Enable sound effects">
+        <span class="label">Sound</span>
+      </button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="game-hero" aria-label="Orbit Swirl overview">
+      <div class="chapter-bg">
+        <img src="/home/media/orbitfuse-bg.jpg" alt="Orbit Swirl glowing brass astrolabe wheel artwork" loading="eager">
+      </div>
+      <div class="chapter-scrim" aria-hidden="true"></div>
+
+      <div class="chapter-inner">
+        <div class="chapter-info">
+          <a class="back-link" href="/#orbitfuse">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg>
+            <span>All devacapps Games</span>
+          </a>
+
+          <div class="chapter-kicker">
+            <span class="chapter-index">02</span>
+            <span>Circular Match-3 · Stylized PBR</span>
+          </div>
+
+          <div class="chapter-title-row">
+            <img class="chapter-icon" src="/assets/orbitfuse-icon.png" alt="Orbit Swirl app icon: brass astrolabe rings with a glowing core and faceted jewel" width="72" height="72">
+            <h1>Orbit Swirl</h1>
+          </div>
+
+          <p class="chapter-tagline">Spin brass rings. Ignite alchemist chains.</p>
+          <p class="chapter-blurb">Step into the midnight alchemist's workshop! Spin three concentric brass rings or swap gems across rings to align 3 or more, trigger inward radial gravity cascades, forge Golden Fuse Bombs, and fire Radial Center Beams.</p>
+
+          <div class="badge-row">
+            <a class="pill is-live is-link" href="https://apps.apple.com/app/id6844096690" target="_blank" rel="noopener">
+              <span class="live-dot"></span>
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.63c-.02-2.06 1.68-3.05 1.76-3.1-.96-1.4-2.45-1.59-2.98-1.61-1.26-.13-2.48.75-3.12.75-.65 0-1.64-.73-2.7-.71-1.38.02-2.66.81-3.37 2.04-1.45 2.51-.37 6.22 1.03 8.25.69 1 1.51 2.11 2.59 2.07 1.04-.04 1.44-.67 2.7-.67 1.25 0 1.61.67 2.71.65 1.12-.02 1.83-1.01 2.51-2.02.8-1.16 1.12-2.29 1.14-2.35-.03-.01-2.25-.86-2.27-3.3zm-2.06-6.06c.57-.69.95-1.65.85-2.6-.82.03-1.82.55-2.41 1.24-.52.6-.98 1.58-.86 2.51.92.07 1.85-.46 2.42-1.15z"/></svg>
+              <span>Available now on the App Store</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+            </a>
+            <span class="pill is-soon">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.5 3.6c-.3.3-.5.8-.5 1.4v14c0 .6.2 1.1.5 1.4l.1.1 7.9-7.9v-.2L4.6 3.5l-.1.1zm10.6 10.6-2.6-2.6v-.2l2.6-2.6.1.1 3.1 1.8c.9.5.9 1.3 0 1.8l-3.1 1.8-.1-.1zM12.5 12l-7.2 7.2c.4.3 1 .3 1.7-.1l8.6-4.9L12.5 12zm0 0 3.1-3.1L7 4c-.7-.4-1.3-.4-1.7-.1L12.5 12z"/></svg>
+              Google Play · Coming Soon
+            </span>
+            <span class="pill">No Ads</span>
+            <span class="pill">Offline</span>
+            <span class="pill">4+</span>
+          </div>
+
+          <div class="chapter-actions">
+            <a class="btn btn-accent" href="https://apps.apple.com/app/id6844096690" target="_blank" rel="noopener">
+              Get on App Store
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+            </a>
+            <button class="btn btn-glass" type="button" data-open-cinema>
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+              Watch Hype Reel (0:30)
+            </button>
+          </div>
+
+          <nav class="legal-inline" aria-label="Orbit Swirl legal links">
+            <a href="/orbitswirl/support/">Support &amp; FAQ</a>
+            <a href="/orbitswirl/privacy/">Privacy Policy</a>
+            <a href="/orbitswirl/terms/">Terms of Use</a>
+          </nav>
+        </div>
+
+        <div class="chapter-visual">
+          <div class="shot-stage is-video" data-tilt data-slug="orbitfuse">
+            <div class="shot-glow"></div>
+            <button class="shot-card is-back" type="button" aria-label="Show Orbit Swirl screenshot" data-next>
+              <img src="/home/media/orbitfuse-1.jpg" alt="Orbit Swirl — Ring Matches" loading="lazy">
+            </button>
+            <div class="shot-card is-front" data-front>
+              <video
+                data-front-video
+                src="/home/media/orbitfuse-promo.mp4"
+                poster="/home/media/orbitfuse-1.jpg"
+                muted
+                loop
+                playsinline
+                preload="metadata"
+              ></video>
+              <img data-front-img src="/home/media/orbitfuse-1.jpg" alt="Orbit Swirl — Ring Matches" loading="eager">
+              <span class="reel-badge"><span class="rec-dot"></span>Hype Reel · 0:30</span>
+              <div class="reel-controls">
+                <button class="reel-icon-btn" type="button" data-toggle-play aria-label="Pause preview video">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+                </button>
+                <button class="reel-icon-btn" type="button" data-open-cinema aria-label="Open Orbit Swirl video with sound">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/></svg>
+                </button>
+              </div>
+              <div class="shot-sheen"></div>
+            </div>
+          </div>
+
+          <div class="shot-thumbs" role="tablist" aria-label="Orbit Swirl media">
+            <button class="thumb-btn is-reel-tab is-active" type="button" role="tab" aria-selected="true" data-media-idx="video">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+              <span>Reel</span>
+            </button>
+            <button class="thumb-btn" type="button" role="tab" aria-selected="false" data-media-idx="0">
+              <img src="/home/media/orbitfuse-1.jpg" alt="" loading="lazy">
+              <span>Ring Matches</span>
+            </button>
+            <button class="thumb-btn" type="button" role="tab" aria-selected="false" data-media-idx="1">
+              <img src="/home/media/orbitfuse-2.jpg" alt="" loading="lazy">
+              <span>Chain Combos</span>
+            </button>
+            <button class="thumb-btn" type="button" role="tab" aria-selected="false" data-media-idx="2">
+              <img src="/home/media/orbitfuse-3.jpg" alt="" loading="lazy">
+              <span>3D Studio</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="game-section is-tinted" data-reveal aria-label="Game features">
+      <div class="game-section-inner">
+        <div class="section-head">
+          <div>
+            <span class="section-eyebrow">Inside the Observatory</span>
+            <h2>Master the alchemist's wheel.</h2>
+            <p>Rotate concentric brass rings, trigger inward radial gravity cascades, and ignite radiant combos across endless constellations.</p>
+          </div>
+        </div>
+
+        <ul class="feature-grid">
+          <li class="feature-card" style="--d:0s">
+            <span class="feature-num">01</span>
+            <strong>Spin &amp; swap rings</strong>
+            <span>Drag clockwise or counter-clockwise along any ring, or swipe inward/outward to swap gems across spokes.</span>
+          </li>
+          <li class="feature-card" style="--d:0.05s">
+            <span class="feature-num">02</span>
+            <strong>Inward radial gravity</strong>
+            <span>Cleared gems pull outer gems inward toward the glowing core for satisfying orbital chain combos.</span>
+          </li>
+          <li class="feature-card" style="--d:0.1s">
+            <span class="feature-num">03</span>
+            <strong>4-Match Bombs &amp; 5-Match Beams</strong>
+            <span>Match 4 in a ring to forge a 3×3 Golden Bomb, or 5 to fire a Radial Center Beam straight across the wheel.</span>
+          </li>
+          <li class="feature-card" style="--d:0.15s">
+            <span class="feature-num">04</span>
+            <strong>Endless constellations</strong>
+            <span>12 handcrafted levels plus an endless constellation path with sealed-ring Boss stages every 5 levels.</span>
+          </li>
+          <li class="feature-card" style="--d:0.2s">
+            <span class="feature-num">05</span>
+            <strong>Plays offline</strong>
+            <span>No account and no ads. Only buying optional shop items needs a connection.</span>
+          </li>
+          <li class="feature-card" style="--d:0.25s">
+            <span class="feature-num">06</span>
+            <strong>For all ages</strong>
+            <span>Relaxing, tactile puzzle alchemy for everyone. Under-13 players play everything with earned coins.</span>
+          </li>
+          <li class="feature-card" style="--d:0.3s">
+            <span class="feature-num">07</span>
+            <strong>Odds up front</strong>
+            <span>The Cauldron and any bundle with randomized rewards show exact drop odds before you spin or buy.</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="gallery" class="game-section" data-reveal aria-label="Gameplay snapshots">
+      <div class="game-section-inner">
+        <div class="section-head">
+          <div>
+            <span class="section-eyebrow">Snapshots</span>
+            <h2>Inside the midnight workshop.</h2>
+            <p>Click any snapshot to inspect it full-screen or watch the Hype Reel with sound.</p>
+          </div>
+          <button class="btn btn-glass" type="button" data-open-cinema>
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+            Watch Hype Reel
+          </button>
+        </div>
+
+        <div class="gallery-grid">
+          <button class="gallery-card" type="button" data-open-shot="0" style="--d:0s">
+            <div class="gallery-thumb">
+              <img src="/home/media/orbitfuse-1.jpg" alt="Orbit Swirl — Ring Matches" loading="lazy">
+            </div>
+            <div class="gallery-caption">
+              <span>Ring Matches</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/></svg>
+            </div>
+          </button>
+          <button class="gallery-card" type="button" data-open-shot="1" style="--d:0.08s">
+            <div class="gallery-thumb">
+              <img src="/home/media/orbitfuse-2.jpg" alt="Orbit Swirl — Chain Combos" loading="lazy">
+            </div>
+            <div class="gallery-caption">
+              <span>Chain Combos</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/></svg>
+            </div>
+          </button>
+          <button class="gallery-card" type="button" data-open-shot="2" style="--d:0.16s">
+            <div class="gallery-thumb">
+              <img src="/home/media/orbitfuse-3.jpg" alt="Orbit Swirl — 3D Studio" loading="lazy">
+            </div>
+            <div class="gallery-caption">
+              <span>3D Studio</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/></svg>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section id="support" class="game-section is-tinted" aria-label="Support, legal, and more games">
+      <div class="game-section-inner">
+        <div class="section-head">
+          <div>
+            <span class="section-eyebrow">Support &amp; Legal</span>
+            <h2>Plain English, zero tracking.</h2>
+          </div>
+        </div>
+
+        <div class="support-grid">
+          <a class="support-card" href="/orbitswirl/support/">
+            <div>
+              <h3>Help &amp; Support</h3>
+              <p>Ring controls, Golden Bombs, Center Beams, energy, purchases, and troubleshooting.</p>
+            </div>
+            <span class="support-card-cta">
+              Open Support
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+            </span>
+          </a>
+          <a class="support-card" href="/orbitswirl/privacy/">
+            <div>
+              <h3>Privacy Policy</h3>
+              <p>What stays on your device, how iCloud sync works, and our under-13 safeguards.</p>
+            </div>
+            <span class="support-card-cta">
+              Read Privacy Policy
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+            </span>
+          </a>
+          <a class="support-card" href="/orbitswirl/terms/">
+            <div>
+              <h3>Terms of Use</h3>
+              <p>Straightforward terms for Orbit Swirl, optional Alchemist Shop items, and updates.</p>
+            </div>
+            <span class="support-card-cta">
+              Read Terms
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+            </span>
+          </a>
+        </div>
+
+        <div class="promise-strip">
+          <div>
+            <strong>Zero Ads</strong>
+            <span>No banners, pop-ups, or forced video breaks.</span>
+          </div>
+          <div>
+            <strong>Zero Tracking</strong>
+            <span>No analytics SDKs, no cookies, no cross-app tracking.</span>
+          </div>
+          <div>
+            <strong>Offline-First</strong>
+            <span>Play on a plane or off the grid—progress stays on your device.</span>
+          </div>
+          <div>
+            <strong>Family Safe</strong>
+            <span>Neutral on-device age gates; under-13 keeps full coin play with IAP disabled.</span>
+          </div>
+        </div>
+
+        <div class="section-head" style="margin-top:16px;">
+          <div>
+            <span class="section-eyebrow">More from devacapps</span>
+            <h2>Explore the other worlds.</h2>
+          </div>
+          <a class="btn btn-glass" href="/">Back to Studio Home</a>
+        </div>
+        <div id="more-games" class="more-games-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>Contact: <a href="mailto:support@devacapps.com">support@devacapps.com</a></span>
+      <span>© 2026 devacapps · <a href="/orbitswirl/support/">Support</a> · <a href="/orbitswirl/privacy/">Privacy</a> · <a href="/orbitswirl/terms/">Terms</a></span>
+    </div>
+  </footer>
+
+  <div id="cinema-modal" class="cinema-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="cinema-title">
+    <div class="cinema-backdrop" data-close-modal></div>
+    <div class="cinema-panel" role="document">
+      <button class="cinema-close" type="button" aria-label="Close showcase" data-close-modal>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+      <div class="cinema-body" id="cinema-body"></div>
+    </div>
+  </div>
+
+  <noscript>
+    <style>.game-hero .chapter-info > *, .shot-stage, .feature-card, .gallery-card { opacity: 1 !important; transform: none !important; }</style>
+  </noscript>
+  <script type="module" src="/home/game.js?v=20261222b"></script>
 </body>
 </html>
