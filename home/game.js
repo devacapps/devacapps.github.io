@@ -1,4 +1,4 @@
-import { PROJECTS } from './projects.js';
+import { PROJECTS } from './projects.js?v=20261222';
 import { createAudio } from './audio.js';
 import { createStage } from './stage.js';
 
@@ -243,7 +243,11 @@ function buildStatusPills(p) {
   } else if (p.status.apple === 'soon') {
     pills.push(`<span class="pill is-soon">${ICON_APPLE}${p.status.appleLabel}</span>`);
   }
-  if (p.status.google === 'soon') {
+  if (p.status.google === 'live' && p.links.googlePlay) {
+    pills.push(
+      `<a class="pill is-live is-link" href="${p.links.googlePlay}" target="_blank" rel="noopener"><span class="live-dot"></span>${ICON_GPLAY}<span>${p.status.googleLabel}</span>${ICON_ARROW}</a>`
+    );
+  } else if (p.status.google === 'soon') {
     pills.push(`<span class="pill is-soon">${ICON_GPLAY}${p.status.googleLabel}</span>`);
   }
   for (const b of p.badges) pills.push(`<span class="pill">${b}</span>`);
