@@ -74,7 +74,7 @@ export const PROJECTS = [
     backdrop: '/home/media/orbitfuse-bg.jpg',
     backdropAlt: 'Orbit Swirl glowing brass astrolabe wheel artwork',
     video: {
-      src: '/home/media/orbitfuse-promo.mp4',
+      src: '/home/media/orbitfuse-promo.mp4?v=20261222',
       poster: '/home/media/orbitfuse-1.jpg',
       duration: '0:30',
     },
