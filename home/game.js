@@ -1,4 +1,4 @@
-import { PROJECTS } from './projects.js?v=20261222';
+import { PROJECTS } from './projects.js?v=20261222b';
 import { createAudio } from './audio.js';
 import { createStage } from './stage.js';
 

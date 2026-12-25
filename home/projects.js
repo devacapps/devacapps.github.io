@@ -51,7 +51,7 @@ export const PROJECTS = [
   {
     slug: 'orbitfuse',
     index: '02',
-    title: 'Orbit Fuse',
+    title: 'Orbit Swirl',
     tagline: 'Spin brass rings. Ignite alchemist chains.',
     blurb:
       'Rotate concentric celestial rings and swap faceted gems to trigger inward radial gravity cascades, golden fuse bombs, and resonant center beams inside a cozy stained-glass observatory.',
@@ -72,9 +72,9 @@ export const PROJECTS = [
     },
     icon: '/assets/orbitfuse-icon.png',
     backdrop: '/home/media/orbitfuse-bg.jpg',
-    backdropAlt: 'Orbit Fuse glowing brass astrolabe wheel artwork',
+    backdropAlt: 'Orbit Swirl glowing brass astrolabe wheel artwork',
     video: {
-      src: '/home/media/orbitfuse-promo.mp4',
+      src: '/home/media/orbitfuse-promo.mp4?v=20261222',
       poster: '/home/media/orbitfuse-1.jpg',
       duration: '0:30',
     },
@@ -89,10 +89,10 @@ export const PROJECTS = [
       { src: '/home/media/orbitfuse-3.jpg', label: '3D Studio' },
     ],
     links: {
-      home: '/orbitfuse/',
-      privacy: '/orbitfuse/privacy/',
-      terms: '/orbitfuse/terms/',
-      support: '/orbitfuse/support/',
+      home: '/orbitswirl/',
+      privacy: '/orbitswirl/privacy/',
+      terms: '/orbitswirl/terms/',
+      support: '/orbitswirl/support/',
       appStore: 'https://apps.apple.com/app/id6844096690',
       googlePlay: null,
     },
