@@ -100,8 +100,8 @@ export const PROJECTS = [
   {
     slug: 'bentojam',
     index: '03',
-    title: 'Bento Jam',
-    tagline: 'A tactile sushi & bento unjam puzzle.',
+    title: 'Bento Swipe',
+    tagline: 'A tactile sushi & bento sliding puzzle.',
     blurb:
       'Slide each glossy maki roll out through its matching gate across lacquered cedar boards, rotating pivot tiles, and timed bamboo dividers. Relaxed or timed, handcrafted and solver-verified endless courses.',
     category: '3D Spatial Puzzle',
@@ -121,9 +121,9 @@ export const PROJECTS = [
     },
     icon: '/assets/bentojam-icon.png',
     backdrop: '/home/media/bentojam-bg.jpg',
-    backdropAlt: 'Bento Jam lacquered wooden sushi box artwork',
+    backdropAlt: 'Bento Swipe lacquered wooden sushi box artwork',
     video: {
-      src: '/home/media/bentojam-promo.mp4',
+      src: '/home/media/bentojam-promo.mp4?v=bentoswipe',
       poster: '/home/media/bentojam-1.jpg',
       duration: '0:15',
     },
@@ -138,10 +138,10 @@ export const PROJECTS = [
       { src: '/home/media/bentojam-3.jpg', label: '3D Atelier' },
     ],
     links: {
-      home: '/bentojam/',
-      privacy: '/bentojam/privacy/',
-      terms: '/bentojam/terms/',
-      support: '/bentojam/support/',
+      home: '/bentoswipe/',
+      privacy: '/bentoswipe/privacy/',
+      terms: '/bentoswipe/terms/',
+      support: '/bentoswipe/support/',
       appStore: 'https://apps.apple.com/app/id6844088817',
       googlePlay: null,
     },
